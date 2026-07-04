@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang='id'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>DELUX</title>
+<style>
+body{margin:0;font-family:Arial;background:#08110f;color:#8fffd0;display:flex;justify-content:center;align-items:center;height:100vh}
+.app{width:360px;background:#111;border:2px solid #00ff99;border-radius:18px;padding:22px;box-shadow:0 0 20px #00ff99;text-align:center}
+h1{color:#00ff99;text-shadow:0 0 12px #00ff99}.emoji{font-size:52px;animation:p 1.6s infinite}
+button,input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}button{background:#00ff99;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);justify-content:center;align-items:center}
+.box{width:300px;background:#151515;border:2px solid #00ff99;padding:20px;border-radius:15px}
+.bar{height:18px;border:1px solid #00ff99}.fill{height:100%;width:0;background:#00ff99}
+@keyframes p{50%{transform:scale(1.08)}}
+</style></head><body>
+<div class=app><h1>DELUX</h1><div class=emoji>👾👾</div><p id=msg>Cyber Edition</p>
+<button onclick="show('scan')">START</button><button onclick="opt()">FIX VIRUS</button><button onclick="show('login')">LOGIN</button></div>
+<div id=scan class=modal><div class=box><h2>System Scan</h2><p>This is a simulation.</p><button onclick="hide('scan')">Close</button></div></div>
+<div id=fix class=modal><div class=box><h2>System Optimization</h2><div class=bar><div id=fill class=fill></div></div><h2 id=pc>0%</h2></div></div>
+<div id=login class=modal><div class=box><h3>Buat Akun</h3><input id=nick placeholder='Nickname'><input id=pass type=password placeholder='Password'><button onclick='save()'>BUAT AKUN</button><button onclick='login()'>LOGIN</button><button onclick="hide('login')">Tutup</button></div></div>
+<script>
+const $=i=>document.getElementById(i);function show(i){$(i).style.display='flex'}function hide(i){$(i).style.display='none'}
+function opt(){show('fix');let i=0,t=setInterval(()=>{i++;fill.style.width=i+'%';pc.textContent=i+'%';if(i>=100){clearInterval(t);setTimeout(()=>{alert('Optimization complete');hide('fix');fill.style.width='0%';pc.textContent='0%'},500)}},25)}
+function save(){if(!nick.value||!pass.value)return alert('Isi semua');localStorage.nick=nick.value;localStorage.pass=pass.value;alert('Akun disimpan')}
+function login(){if(nick.value===localStorage.nick&&pass.value===localStorage.pass){msg.textContent='Selamat datang, '+nick.value+' 👋';hide('login')}else alert('Data tidak cocok')}
+</script></body></html>
